@@ -1,0 +1,21 @@
+###
+POST  http://localhost:3000/register
+Content-Type: application/json
+
+{
+    "id":1,
+    "username": "yoseph",
+    "email": "yoseph@gmail.com",
+    "password": "1234",
+    "role": "adim"
+}
+
+###
+POST  http://localhost:3000/login
+Content-Type: application/json
+
+{
+    "username": "yoseph",
+    "email": "yoseph@gmail.com",
+    "password": "1234"
+}

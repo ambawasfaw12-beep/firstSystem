@@ -7,7 +7,7 @@ export const getAllUsers = async (email, password) => {
         .input('password', sql.VarChar, password)
         .query(`
             select * from Users
-            where email = @email && password = @password
+            where email = @email and password = @password
             `)
 }
 

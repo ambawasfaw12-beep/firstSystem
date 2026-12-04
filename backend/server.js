@@ -3,6 +3,7 @@ import dotenv from 'dotenv'
 import logger from './middleware/logger.js'
 import { createConnectionWithDataBase } from "./config/database.js"
 import registerRoute from "./router/register.js"
+import loginRouter from "./router/login.js"
 
 const app = express()
 
@@ -13,6 +14,7 @@ createConnectionWithDataBase()
 app.use(express.json())
 app.use(logger)
 app.use('/register', registerRoute)
+app.use('/login', loginRouter)
 
 app.listen(PORT, ()=>{
     console.log(`Server is running on PORT ${PORT}`)
