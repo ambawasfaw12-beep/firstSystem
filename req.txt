@@ -1,0 +1,349 @@
+Client: Yoseph Tech Solutions
+Project Name
+Plain Text
+TaskFlow - Task Management System
+Project Goal
+
+Build a full-stack task management web application that allows users to create, manage, and track tasks.
+
+The application must support multiple users and secure authentication.
+
+Users
+Admin
+
+Can:
+
+Plain Text
+View all users
+ 
+View all tasks
+ 
+Create tasks
+ 
+Update tasks
+ 
+Delete tasks
+
+✅
+
+Regular User
+
+Can:
+
+Plain Text
+Register
+ 
+Login
+ 
+View own tasks
+ 
+Create own tasks
+ 
+Update own tasks
+ 
+Delete own tasks
+ 
+
+✅
+
+Must NOT:
+
+Plain Text
+View other users' tasks
+ 
+Delete other users' tasks
+
+❌
+
+Backend Requirements
+
+Must use:
+
+Plain Text
+Node.js
+ 
+Express.js
+ 
+SQL Server
+ 
+MVC Architecture
+
+✅
+
+Authentication
+
+Must include:
+
+Plain Text
+Register
+ 
+Login
+ 
+JWT Authentication
+ 
+JWT Verification Middleware
+
+✅
+
+Authorization
+
+Must include:
+
+Plain Text
+Admin Role
+ 
+User Role
+
+✅
+
+Validation
+
+Examples:
+
+Plain Text
+Task title required
+ 
+Email required
+ 
+Password required
+ 
+Invalid Task ID
+
+✅
+
+Database Design
+Users Table
+Plain Text
+id
+ 
+username
+ 
+email
+ 
+password
+ 
+role
+Tasks Table
+Plain Text
+id
+ 
+title
+ 
+description
+ 
+status
+ 
+createdAt
+ 
+userId
+
+✅
+
+Notice:
+
+Plain Text
+userId
+
+Connects task to owner.
+
+🔥
+
+API Requirements
+Auth
+Plain Text
+POST /register
+ 
+POST /login
+Tasks
+Plain Text
+GET /tasks
+ 
+GET /tasks/:id
+ 
+POST /tasks
+ 
+PUT /tasks/:id
+ 
+DELETE /tasks/:id
+ 
+
+✅
+
+Authorization Rules
+
+Admin:
+
+Plain Text
+Can access all tasks
+
+✅
+
+User:
+
+Plain Text
+Can only access their own tasks
+
+✅
+
+This is IMPORTANT.
+
+This is where I expect you to use JWT user information.
+
+🔥
+
+Frontend Requirements
+
+Must use:
+
+Plain Text
+React
+
+✅
+
+Pages:
+
+Login Page
+Plain Text
+Email
+ 
+Password
+ 
+Login Button
+ 
+Register Page
+Plain Text
+Username
+ 
+Email
+ 
+Password
+ 
+Role
+Dashboard
+
+Show:
+
+Plain Text
+All Tasks
+
+or
+
+Plain Text
+User Tasks
+
+depending on role.
+
+✅
+
+Task Form
+
+Create:
+
+Plain Text
+Task Title
+ 
+Description
+ 
+Status
+
+✅
+
+Status Values
+
+Use:
+
+Plain Text
+Pending
+ 
+In Progress
+ 
+Completed
+
+✅
+
+Bonus Features (Optional)
+
+If you want extra challenge:
+
+Plain Text
+Task Search
+ 
+Task Filtering
+ 
+Dark Mode
+ 
+Pagination
+ 
+Task Sorting
+
+🔥
+
+Deliverables
+
+I expect:
+
+Plain Text
+SQL Script
+ 
+Backend
+ 
+Frontend
+ 
+README
+ 
+Screenshots
+ 
+Portfolio PDF Update
+
+✅
+
+Deadline
+
+🤣
+
+Today is Thursday.
+
+I'm giving you until:
+
+Plain Text
+Next Friday
+
+Not because you need that long.
+
+But because I want:
+
+Plain Text
+Planning
+ 
+Database Design
+ 
+Backend
+ 
+Frontend
+ 
+Testing
+
+done properly.
+
+BRO 😎🔥
+
+This project is PERFECT for you because it forces you to use:
+
+Plain Text
+React ✅
+ 
+Express ✅
+ 
+SQL Server ✅
+ 
+MVC ✅
+ 
+JWT ✅
+ 
+Authorization ✅
+ 
+Relationships ✅
+
+When you come back with this completed, I won't call you a beginner backend developer anymore.
+
+I'll call you a developer with a real full-stack project. 🚀💪🔥
