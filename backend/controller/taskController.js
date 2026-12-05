@@ -2,7 +2,7 @@ import { addNewTask } from "../model/taskModel.js";
 import { getTask } from "../model/taskModel.js";
 import { getTaskItID } from "../model/taskModel.js";
 import { upadteTaskDB } from "../model/taskModel.js";
-
+import { deleteTaskDB } from "../model/taskModel.js";
 
 export const getUserTask = async (req, res) => {
     try {
@@ -104,6 +104,35 @@ export const upadteTask = async (req, res) => {
         console.log(err)
         res.json({
             message: "Server error"
+        })
+    }
+}
+
+export const deleteTask = async (req, res) => {
+    try {
+        const id = Number(req.query.id)
+
+        if (isNaN(id)) {
+            return res.json({
+                message: 'invalid task id'
+            })
+        }
+
+        const result = await deleteTaskDB(id)
+
+        if (result.rowsAffected[0] === 0) {
+            return res.json({
+                message: 'task not found'
+            })
+        }
+
+        res.json({
+            message: "task deleted successfully",
+        })
+    } catch (err) {
+        console.log(err)
+        res.json({
+            message: 'Server issue'
         })
     }
 }

@@ -64,3 +64,11 @@ export const upadteTaskDB = async (upadteTask, id) => {
               where id = @oldID
 `)
 }
+
+export const deleteTaskDB = async (id) => {
+    const request = new sql.Request()
+    return await request
+        .input('id', sql.Int, id)
+        .query(`delete from Tasks
+                        where id = @id`)
+}
