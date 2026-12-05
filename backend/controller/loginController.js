@@ -19,7 +19,7 @@ export const loginControll = async (req, res) => {
             })
         }
         else {
-            const JWTtoken = getJWTKey(user[0].email, user[0].username, user[0].role)
+            const JWTtoken = getJWTKey(user[0].email, user[0].username, user[0].role, user[0].id)
             res.json({
                 token: JWTtoken
             })

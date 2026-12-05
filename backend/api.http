@@ -19,3 +19,16 @@ Content-Type: application/json
     "email": "yoseph@gmail.com",
     "password": "1234"
 }
+
+###
+POST  http://localhost:3000/task
+Content-Type: application/json
+
+{
+   "id":1,
+   "title":"done hone work",
+   "description": "dhfdskjhgsef",
+   "status": "completed",
+   "createAt": "43234",
+   "userID": 1
+}
