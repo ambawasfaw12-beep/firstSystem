@@ -1,4 +1,29 @@
 import { addNewTask } from "../model/taskModel.js";
+import { getTask } from "../model/taskModel.js";
+
+
+export const getUserTask = async (req, res) => {
+    try {
+        const userID = req.user.id
+        const result = await getTask(userID)
+        if(result.recordset.length === 0){
+            return res.json({
+                message: "you have not task add add task first"
+            })
+        }
+        else{
+             res.json({
+                message: result.recordset
+             })
+        }
+    }
+    catch (err) {
+        console.log(err)
+        res.json({
+            message: "Server error"
+        })
+    }
+}
 
 export const addTask = async (req, res) => {
     try {

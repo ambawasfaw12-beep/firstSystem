@@ -1,5 +1,16 @@
 import sql from "../config/database.js"
 
+export const getTask = async (userID) => {
+    const request = new sql.Request()
+
+    return await request
+        .input('userID', sql.Int, userID)
+        .query(`
+        select * from Tasks
+        where userID = @userID
+        `)
+}
+
 export const addNewTask = async (task) => {
     const request = new sql.Request()
     return await request

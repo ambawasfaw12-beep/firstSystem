@@ -25,7 +25,7 @@ export const authenticateUser = (req, res, next) => {
                 message: "Invalid or expired token"
             })
         }
-
+        req.user = decoded
         next()
 
     })
