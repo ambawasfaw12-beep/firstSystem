@@ -11,6 +11,16 @@ export const getTask = async (userID) => {
         `)
 }
 
+export const getTaskItID = async (id) => {
+    const request = new sql.Request()
+    return await request
+        .input('id', sql.Int, id)
+        .query(`
+         select * from Tasks
+         where id = @id
+        `)
+}
+
 export const addNewTask = async (task) => {
     const request = new sql.Request()
     return await request
@@ -30,4 +40,27 @@ export const addNewTask = async (task) => {
                 @createAt,
                 @userID
 )`)
+}
+
+export const upadteTaskDB = async (upadteTask, id) => {
+    const request = new sql.Request()
+    return await request
+        .input('id', sql.Int, upadteTask.id)
+        .input('title', sql.VarChar, upadteTask.title)
+        .input('description', sql.VarChar, upadteTask.description)
+        .input('status', sql.VarChar, upadteTask.status)
+        .input('createAt', sql.VarChar, upadteTask.createAt)
+        .input('userID', sql.Int, upadteTask.userID)
+        .input('oldID', sql.Int, id)
+        .query(`
+            update Tasks
+            set
+              id =  @id,
+              title = @title,
+              description= @description,
+              status = @status,
+              createAt = @createAt,
+              userID = @userID
+              where id = @oldID
+`)
 }

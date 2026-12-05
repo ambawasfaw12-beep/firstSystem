@@ -1,21 +1,52 @@
 import { addNewTask } from "../model/taskModel.js";
 import { getTask } from "../model/taskModel.js";
+import { getTaskItID } from "../model/taskModel.js";
+import { upadteTaskDB } from "../model/taskModel.js";
 
 
 export const getUserTask = async (req, res) => {
     try {
         const userID = req.user.id
         const result = await getTask(userID)
-        if(result.recordset.length === 0){
+        if (result.recordset.length === 0) {
             return res.json({
                 message: "you have not task add add task first"
             })
         }
-        else{
-             res.json({
+        else {
+            res.json({
                 message: result.recordset
-             })
+            })
         }
+    }
+    catch (err) {
+        console.log(err)
+        res.json({
+            message: "Server error"
+        })
+    }
+}
+
+export const getTaskById = async (req, res) => {
+    try {
+        const id = Number(req.params.id)
+        if (isNaN(id)) {
+            return res.json({
+                message: "invalid formt"
+            })
+        }
+        const result = await getTaskItID(id)
+        if (result.recordset.length === 0) {
+            return res.json({
+                message: `there is not task with ID ${id}`
+            })
+        }
+        else {
+            res.json({
+                message: result.recordset
+            })
+        }
+
     }
     catch (err) {
         console.log(err)
@@ -41,6 +72,33 @@ export const addTask = async (req, res) => {
         res.json({
             message: "task added successfully"
         })
+    }
+    catch (err) {
+        console.log(err)
+        res.json({
+            message: "Server error"
+        })
+    }
+}
+
+export const upadteTask = async (req, res) => {
+    try {
+        const id = Number(req.query.id)
+        const reqBody = req.body
+        if (!reqBody.id && !reqBody.title && !reqBody.description && !reqBody.status && !reqBody.createAt && !reqBody.userID) {
+            return res.json({ message: "invalid input" })
+        }
+
+        const result = await upadteTaskDB(reqBody, id)
+        if (result.rowsAffected[0] === 0) {
+            return res.json({
+                message: "Task not updated"
+            })
+        }
+        res.json({
+            message: "update successfully"
+        })
+
     }
     catch (err) {
         console.log(err)
