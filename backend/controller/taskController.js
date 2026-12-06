@@ -6,8 +6,9 @@ import { deleteTaskDB } from "../model/taskModel.js";
 
 export const getUserTask = async (req, res) => {
     try {
+        const role = req.user.role
         const userID = req.user.id
-        const result = await getTask(userID)
+        const result = await getTask(userID, role)
         if (result.recordset.length === 0) {
             return res.json({
                 message: "you have not task add add task first"
@@ -30,12 +31,14 @@ export const getUserTask = async (req, res) => {
 export const getTaskById = async (req, res) => {
     try {
         const id = Number(req.params.id)
+        const role = req.user.role
+        const userID = req.user.id
         if (isNaN(id)) {
             return res.json({
                 message: "invalid formt"
             })
         }
-        const result = await getTaskItID(id)
+        const result = await getTaskItID(id, role,userID)
         if (result.recordset.length === 0) {
             return res.json({
                 message: `there is not task with ID ${id}`

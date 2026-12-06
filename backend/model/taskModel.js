@@ -1,8 +1,12 @@
 import sql from "../config/database.js"
 
-export const getTask = async (userID) => {
+export const getTask = async (userID, role) => {
     const request = new sql.Request()
 
+    if (role === "admin") {
+        return await request
+            .query(`  select * from Tasks`)
+    }
     return await request
         .input('userID', sql.Int, userID)
         .query(`
@@ -11,13 +15,22 @@ export const getTask = async (userID) => {
         `)
 }
 
-export const getTaskItID = async (id) => {
+export const getTaskItID = async (id, role, userID) => {
     const request = new sql.Request()
+
+    if (role === "admin") {
+        return await request
+            .query(`  select * from Tasks
+                 where id = @id
+                `)
+    }
+
     return await request
         .input('id', sql.Int, id)
+        .input('userID', sql.Int, userID)
         .query(`
          select * from Tasks
-         where id = @id
+         where id = @id and userID = @userID
         `)
 }
 
@@ -70,5 +83,5 @@ export const deleteTaskDB = async (id) => {
     return await request
         .input('id', sql.Int, id)
         .query(`delete from Tasks
-                        where id = @id`)
+                   where id = @id`)
 }
