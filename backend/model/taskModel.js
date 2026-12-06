@@ -78,10 +78,20 @@ export const upadteTaskDB = async (upadteTask, id) => {
 `)
 }
 
-export const deleteTaskDB = async (id) => {
+export const deleteTaskDB = async (id, role, userID) => {
     const request = new sql.Request()
-    return await request
-        .input('id', sql.Int, id)
-        .query(`delete from Tasks
+
+    if (role === "admin") {
+        return await request
+            .input('id', sql.Int, id)
+            .query(`delete from Tasks
                    where id = @id`)
+    }
+    else {
+        return await request
+            .input('id', sql.Int, id)
+            .input('userID', sql.Int, userID)
+            .query(`delete from Tasks
+                   where id = @id and userID = @userID` )
+    }
 }

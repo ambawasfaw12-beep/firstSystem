@@ -38,7 +38,7 @@ export const getTaskById = async (req, res) => {
                 message: "invalid formt"
             })
         }
-        const result = await getTaskItID(id, role,userID)
+        const result = await getTaskItID(id, role, userID)
         if (result.recordset.length === 0) {
             return res.json({
                 message: `there is not task with ID ${id}`
@@ -114,6 +114,8 @@ export const upadteTask = async (req, res) => {
 export const deleteTask = async (req, res) => {
     try {
         const id = Number(req.query.id)
+        const role = req.user.role
+        const userID = req.user.id
 
         if (isNaN(id)) {
             return res.json({
@@ -121,7 +123,7 @@ export const deleteTask = async (req, res) => {
             })
         }
 
-        const result = await deleteTaskDB(id)
+        const result = await deleteTaskDB(id, role, userID)
 
         if (result.rowsAffected[0] === 0) {
             return res.json({
