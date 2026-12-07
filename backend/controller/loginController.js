@@ -5,7 +5,7 @@ export const loginControll = async (req, res) => {
     try {
         const reqBody = req.body
 
-        if (!reqBody.username && !reqBody.email && reqBody.password) {
+        if (!reqBody.email && reqBody.password) {
             res.json({
                 message: "Invalid input"
             })

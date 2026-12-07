@@ -1,5 +1,6 @@
 import express from "express"
 import dotenv from 'dotenv'
+import cors from 'cors'
 import logger from './middleware/logger.js'
 import { createConnectionWithDataBase } from "./config/database.js"
 import registerRoute from "./router/register.js"
@@ -12,6 +13,7 @@ dotenv.config()
 const PORT = process.env.PORT 
 createConnectionWithDataBase()
 
+app.use(cors())
 app.use(express.json())
 app.use(logger)
 app.use('/register', registerRoute)
