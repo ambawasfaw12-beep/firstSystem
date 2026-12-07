@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import './Login.css'
+import Signup from '../signup/Signup.jsx'
+
 function LoginForm() {
     console.log("Login Rendered")
 
@@ -13,7 +15,7 @@ function LoginForm() {
             <form className='loginContainer'>
                 <div className='box'>
                     <label htmlFor="Email">Email:</label>
-                    <input type="text" name="email" id="Email" placeholder='example@gamil.com' />
+                    <input type="email" name="email" id="Email" placeholder='example@gamil.com' />
                 </div>
 
                 <div className='box'>
@@ -22,7 +24,7 @@ function LoginForm() {
                 </div>
 
                 <button type='submit'>Log in</button>
-                <p>Don't have an account? <a href="">Sign up</a></p>
+                <p>Don't have an account? <Link to='/register' >Sign up</Link></p>
             </form>
         </div>
     )
