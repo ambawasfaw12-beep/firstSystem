@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import axios from 'axios'
 import './Login.css'
-import Signup from '../signup/Signup.jsx'
 
 function LoginForm() {
-
-    const [loginInput, setLoginInput] = useState({
+    const initialState = {
         email: "",
         password: ""
-    })
+    }
+
+    const [loginInput, setLoginInput] = useState(initialState)
 
     const handleInput = event => {
         const name = event.target.name
@@ -18,6 +19,23 @@ function LoginForm() {
         setLoginInput(values => ({ ...values, [name]: value }))
     }
 
+    const handleSubmit = async event => {
+        event.preventDefault()
+        // sicne try is fget done when success so i need to resset the input only when seccess success simple mean Execution stayed inside try
+
+        try {
+            const response = await axios.post("http://localhost:3000/login", loginInput)
+            console.log(response)
+            setLoginInput(initialState)
+        }
+        // this cathc(err) is excited when the try is unsuccess like the awit return 500 when the sever is ofline and there is problem with theserver Failure means: Execution jumped to catch
+        catch (err) {
+            console.log(err)
+        }
+
+
+    }
+
     return (
         <div className='LoginFormContainer'>
 
@@ -25,7 +43,7 @@ function LoginForm() {
                 <h2>Welcome Back</h2>
                 <p>Enter credentials</p>
             </div>
-            <form className='loginContainer'>
+            <form className='loginContainer' onSubmit={handleSubmit}>
                 <div className='box'>
                     <label htmlFor="Email">Email:</label>
                     <input type="email" name="email" id="Email" placeholder='example@gamil.com' value={loginInput.email} onChange={handleInput} />
