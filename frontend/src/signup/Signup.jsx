@@ -14,6 +14,7 @@ export default function SignUp() {
   };
 
   const [signInInput, setsignInInput] = useState(initialState)
+  const [responseData ,setResponseData] = useState({})
 
   const handleInput = event => {
     const name = event.target.name
@@ -28,6 +29,7 @@ export default function SignUp() {
     try {
       const response = await axios.post("http://localhost:3000/register", signInInput)
       console.log(response)
+      setResponseData(values => values =response.data)
       setsignInInput(initialState)
     }
     catch (err) {
@@ -72,6 +74,7 @@ export default function SignUp() {
       <p className='links'>
         Already have an account? <Link to='/' >Log In</Link>
       </p>
+      <p>{!responseData || responseData.message}</p>
     </div>
   );
 }
