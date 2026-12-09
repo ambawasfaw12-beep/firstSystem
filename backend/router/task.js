@@ -9,8 +9,8 @@ import { deleteTask } from "../controller/taskController.js"
 const taskRoute = express.Router()
 
 taskRoute.post('/', authenticateUser, addTask)
-taskRoute.get('/', getUserTask)
-taskRoute.get('/:id', getTaskById)
+taskRoute.get('/', authenticateUser, getUserTask)
+taskRoute.get('/:id', authenticateUser, getTaskById)
 taskRoute.put('/', authenticateUser, upadteTask)
 taskRoute.delete('/', authenticateUser, deleteTask)
 

@@ -1,0 +1,87 @@
+.dashboardContainer {
+    border-left: 1px solid #9a9a9ac0;
+    border-right: 1px solid #9a9a9ac0;
+    width: 1200px;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+}
+
+.sidebar {
+    background: #cdd5cd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.addBtn{
+    border: none;
+    padding: 20px 30px;
+    background: #1766b0;
+    border-radius: 5px;
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    transition: background .5s ease-in, color .5s ease-in;
+}
+
+.addBtn:hover{
+   background: #1d80dd;
+   color: #2bf12b;
+}
+
+.dashboardContainer h1 {
+    color: #ffffff;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.dataContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.data {
+    height: 60px;
+    display: flex;
+    border: 1px solid #7b7b7bad;
+    border-radius: 5px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 25px;
+    background: #b5b5b594;
+    width: 500px;
+}
+
+.data div {
+    display: flex;
+    gap: 10px;
+}
+
+.deleteBtn,
+.eidtBtn {
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.eidtBtn {
+    background: #128712d4;
+}
+
+.eidtBtn:hover {
+    background: #128712;
+}
+
+.deleteBtn {
+    background: #e62828c7;
+}
+
+.deleteBtn:hover {
+    background: #e62828;
+}

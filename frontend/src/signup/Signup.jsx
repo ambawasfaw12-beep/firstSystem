@@ -68,7 +68,7 @@ export default function SignUp() {
           <input type="text" name="role" id="role" value={signInInput.role} onChange={handleInput} />
         </div>
 
-        <button type='submit'>Sign Up</button>
+        <button type='submit' className='sign'>Sign Up</button>
 
       </form>
       <p className='links'>

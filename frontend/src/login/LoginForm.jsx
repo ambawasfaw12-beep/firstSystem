@@ -1,7 +1,7 @@
 import { data, Link } from 'react-router-dom'
 import { useState } from 'react'
 import axios from 'axios'
-import Dashboard from '../Dashboard/Dashboard.jsx'
+import { useNavigate } from 'react-router-dom'
 import './Login.css'
 
 function LoginForm() {
@@ -12,12 +12,8 @@ function LoginForm() {
 
     const [loginInput, setLoginInput] = useState(initialState)
     const [responseData, setResponseData] = useState({})
+    const navigate = useNavigate()
 
-    if (responseData.message === "loged In") {
-        return (
-            <Dashboard />
-        )
-    }
 
     const handleInput = event => {
         const name = event.target.name
@@ -35,7 +31,14 @@ function LoginForm() {
             const response = await axios.post("http://localhost:3000/login", loginInput)
 
             setResponseData(values => values = response.data)
-            localStorage.setItem("token", response.data.token)
+            if (response.data.message === "loged In") {
+                localStorage.setItem(
+                    "token",
+                    response.data.token
+                )
+
+                navigate("/dashboard")
+            }
             setLoginInput(initialState)
         }
         // this cathc(err) is excited when the try is unsuccess like the awit return 500 when the sever is ofline and there is problem with theserver Failure means: Execution jumped to catch
@@ -64,7 +67,7 @@ function LoginForm() {
                     <input type="password" name="password" id="password" value={loginInput.password} onChange={handleInput} />
                 </div>
 
-                <button type='submit'>Log in</button>
+                <button type='submit' className='login'>Log in</button>
                 <p>Don't have an account? <Link to='/register' >Sign up</Link></p>
                 <p>{!responseData || responseData.message}</p>
             </form>
