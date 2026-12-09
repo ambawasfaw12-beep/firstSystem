@@ -61,7 +61,10 @@ export const getTaskById = async (req, res) => {
 
 export const addTask = async (req, res) => {
     try {
-        const reqBody = req.body
+        const reqBody = {
+            ...req.body,
+            userID: req.user.id
+        }
         if (!reqBody.id && !reqBody.title && !reqBody.description && !reqBody.status && !reqBody.createAt && !reqBody.userID) {
             return res.json({ message: "invalid input" })
         }
