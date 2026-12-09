@@ -11,7 +11,7 @@ export const getUserTask = async (req, res) => {
         const result = await getTask(userID, role)
         if (result.recordset.length === 0) {
             return res.json({
-                message: "you have not task add add task first"
+                message: []
             })
         }
         else {
