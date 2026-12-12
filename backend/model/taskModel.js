@@ -64,13 +64,7 @@ export const upadteTaskDB = async (upadteTask, id, role, userID) => {
         .input('status', sql.VarChar, upadteTask.status)
         .input('createAt', sql.VarChar, upadteTask.createAt)
         .input('oldID', sql.Int, id)
-    const ownershipClause = role === "admin" ? "" : "and userID = @userID"
-
-    if (role !== "admin") {
-        request.input('userID', sql.Int, userID)
-    }
-
-    return await request.query(`
+        .query(`
             update Tasks
             set
               id =  @id,
@@ -78,7 +72,7 @@ export const upadteTaskDB = async (upadteTask, id, role, userID) => {
               description= @description,
               status = @status,
               createAt = @createAt
-              where id = @oldID ${ownershipClause}
+              where id = @oldID
 `)
 }
 
