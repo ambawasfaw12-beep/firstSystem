@@ -44,6 +44,11 @@
     gap: 20px;
 }
 
+.dashboardMessage {
+    color: #ffb4b4;
+    text-align: center;
+}
+
 .data {
     height: 60px;
     display: flex;

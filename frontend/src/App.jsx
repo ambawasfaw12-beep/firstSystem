@@ -15,6 +15,7 @@ function App() {
                     <Route path='/register' element={<Signup />} />
                     <Route path='/dashboard' element={<Dashboard />}/>
                     <Route path='/addtask' element={<TaskAdd/>}/>
+                    <Route path='/addtask/:id' element={<TaskAdd/>}/>
                 </Routes>
             </div>
         </BrowserRouter>

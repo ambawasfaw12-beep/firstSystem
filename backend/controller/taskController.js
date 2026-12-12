@@ -91,11 +91,20 @@ export const upadteTask = async (req, res) => {
     try {
         const id = Number(req.query.id)
         const reqBody = req.body
-        if (!reqBody.id && !reqBody.title && !reqBody.description && !reqBody.status && !reqBody.createAt && !reqBody.userID) {
+        if (!Number.isInteger(id) ||
+            !Number.isInteger(Number(reqBody.id)) ||
+            typeof reqBody.title !== "string" ||
+            !reqBody.title.trim() ||
+            typeof reqBody.description !== "string" ||
+            !reqBody.description.trim() ||
+            typeof reqBody.status !== "string" ||
+            !reqBody.status.trim() ||
+            typeof reqBody.createAt !== "string" ||
+            !reqBody.createAt.trim()) {
             return res.json({ message: "invalid input" })
         }
 
-        const result = await upadteTaskDB(reqBody, id)
+        const result = await upadteTaskDB(reqBody, id, req.user.role, req.user.id)
         if (result.rowsAffected[0] === 0) {
             return res.json({
                 message: "Task not updated"

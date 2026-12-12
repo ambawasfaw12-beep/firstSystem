@@ -17,6 +17,7 @@ export const getTask = async (userID, role) => {
 
 export const getTaskItID = async (id, role, userID) => {
     const request = new sql.Request()
+        .input('id', sql.Int, id)
 
     if (role === "admin") {
         return await request
@@ -26,7 +27,6 @@ export const getTaskItID = async (id, role, userID) => {
     }
 
     return await request
-        .input('id', sql.Int, id)
         .input('userID', sql.Int, userID)
         .query(`
          select * from Tasks
@@ -55,7 +55,7 @@ export const addNewTask = async (task) => {
 )`)
 }
 
-export const upadteTaskDB = async (upadteTask, id) => {
+export const upadteTaskDB = async (upadteTask, id, role, userID) => {
     const request = new sql.Request()
     return await request
         .input('id', sql.Int, upadteTask.id)
@@ -63,18 +63,22 @@ export const upadteTaskDB = async (upadteTask, id) => {
         .input('description', sql.VarChar, upadteTask.description)
         .input('status', sql.VarChar, upadteTask.status)
         .input('createAt', sql.VarChar, upadteTask.createAt)
-        .input('userID', sql.Int, upadteTask.userID)
         .input('oldID', sql.Int, id)
-        .query(`
+    const ownershipClause = role === "admin" ? "" : "and userID = @userID"
+
+    if (role !== "admin") {
+        request.input('userID', sql.Int, userID)
+    }
+
+    return await request.query(`
             update Tasks
             set
               id =  @id,
               title = @title,
               description= @description,
               status = @status,
-              createAt = @createAt,
-              userID = @userID
-              where id = @oldID
+              createAt = @createAt
+              where id = @oldID ${ownershipClause}
 `)
 }
 
